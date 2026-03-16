@@ -1,0 +1,44 @@
+#include "Brain.hpp"
+
+Brain::Brain() 
+{
+    std::cout << "Brain default constructor called" << std::endl;
+	int i = 0;
+	while (i<100)
+	{
+		ideas[i] = "";
+		i++;
+	}
+	return;
+}
+
+Brain::Brain(Brain const & other)
+{
+	int	i = 0;
+	std::cout << "Brain copy constructor called" << std::endl;
+	while (i < 100)
+	{
+		this->ideas[i] = other.ideas[i];
+		i++;
+	}
+	return ;
+}
+Brain & Brain::operator=(Brain const & other)
+{
+	int	i = 0;
+	if (this != &other)
+	{
+		while (i < 100)
+		{
+			this->ideas[i] = other.ideas[i];
+			i++;
+		}
+	}
+	return (*this);
+}
+
+Brain::~Brain()
+{
+	std::cout << "Brain default destructor called" << std::endl;
+	return ;
+}
