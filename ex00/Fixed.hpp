@@ -1,3 +1,5 @@
+//this = cote gauche, rhs = cote droit
+
 #ifndef FIXED_HPP
 # define FIXED_HPP
 
@@ -6,10 +8,10 @@
 class Fixed
 {
 	public :
-		Fixed();
-		Fixed(Fixed const &src);
-		Fixed &operator=(Fixed const &rhs);
-		~Fixed();
+		Fixed(); // constructeur par defaut
+		Fixed(Fixed const &src); //constructeur de copie
+		Fixed &operator=(Fixed const &rhs); //operateur d assignation
+		~Fixed(); //destructeur
 
 		int		getRawBits(void) const;
 		void	setRawBits(int const raw);

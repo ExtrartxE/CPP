@@ -3,11 +3,11 @@
 
 int main( void ) 
 {
-	Fixed a;
-	Fixed b( a );
-	Fixed c;
+	Fixed a; //constructeur par defaut
+	Fixed b( a ); //constructeur de copie
+	Fixed c; // constructeur par defaut
 
-	c = b;
+	c = b; //operateur d assignation 
 
 	std::cout << a.getRawBits() << std::endl; //retourne 0 car a vaut 0
 	std::cout << b.getRawBits() << std::endl; // retourne 0 car copie depuis a

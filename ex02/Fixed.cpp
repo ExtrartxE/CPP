@@ -54,6 +54,8 @@ int Fixed::toInt(void) const
     return _value_nb >> _fractionnal_bits;
 }
 
+//nouveaute ici
+
 Fixed Fixed::operator+(Fixed const & rhs) const
 {
 	return Fixed(this->toFloat() + rhs.toFloat());
@@ -106,8 +108,8 @@ bool Fixed::operator!=(Fixed const & rhs) const
 
 Fixed & Fixed::operator++(void)
 {
-	_value_nb++;
-	return (*this);
+	_value_nb++; //ajout de 1/256
+	return (*this); //retourne reference & sur objet modifie
 }
 
 Fixed & Fixed::operator--(void)
@@ -118,9 +120,9 @@ Fixed & Fixed::operator--(void)
 
 Fixed Fixed::operator++(int)
 {
-	Fixed tmp(*this);
-	_value_nb++;
-	return (tmp);
+	Fixed tmp(*this); //sauve ancienne valeur
+	_value_nb++; //incremente
+	return (tmp); //retourne l ancienne valeur
 }
 
 Fixed Fixed::operator--(int)
@@ -140,7 +142,8 @@ Fixed & Fixed::max(Fixed & a, Fixed & b)
 	return (a < b ? b : a);
 }
 
-Fixed const & Fixed::min(Fixed const & a, Fixed const & b)
+Fixed const & Fixed::min(Fixed const & a, Fixed const & b) //appelle automatiquement fonct const si 
+															//un des 2 parametres est const
 {
 	return (a < b ? a : b);
 }

@@ -38,17 +38,20 @@ Fixed &Fixed::operator=(Fixed const &rhs)
 	return (*this);
 }
 
+//constructeur d entier
 Fixed::Fixed(int const n)
 {
     std::cout << "Int constructor called" << std::endl;
     _value_nb = n << _fractionnal_bits;
 }
 
+//constructeur float
 Fixed::Fixed(float const f)
 {
     std::cout << "Float constructor called" << std::endl;
-    _value_nb = roundf(f * (1 <<  _fractionnal_bits));
-}
+    _value_nb = roundf(f * (1 <<  _fractionnal_bits)); //arrondit au + proche
+}													//// = roundf(f * 256)
+
 
 float Fixed::toFloat(void) const
 {
@@ -62,6 +65,6 @@ int Fixed::toInt(void) const
 
 std::ostream & operator<<(std::ostream & o, Fixed const & rhs)
 {
-    o << rhs.toFloat();
+    o << rhs.toFloat(); // = std::cout << rhs (=a,b,c ou d).toFloat();
     return o;
 }

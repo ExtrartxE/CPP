@@ -1,14 +1,5 @@
 #include "Fixed.hpp"
 
-/*
-class Fixed {
-    public:
-        Fixed();                            // 1. Constructeur par défaut
-        Fixed(Fixed const &src);            // 2. Constructeur de copie
-        Fixed &operator=(Fixed const &rhs); // 3. Opérateur d'assignation
-        ~Fixed();                           // 4. Destructeur
-};
-*/
 Fixed::Fixed() : _value_nb(0) 
 {
 	std::cout << "Default constructor called" << std::endl;
@@ -28,14 +19,14 @@ Fixed::~Fixed()
 	return ;
 }
 
-//renvoie valeur brute sans conversion
+//renvoie valeur brute sans conversion (getteur)
 int	Fixed::getRawBits(void) const
 {
 	std::cout << "getRawBits member function called" << std::endl;
 	return (this->_value_nb);
 }
 
-//modifie value nb avec la valeur passe dans parametre 
+//modifie value nb avec la valeur passe dans parametre  (setteur)
 void	Fixed::setRawBits(int const raw)
 {
 	std::cout << "setRawBits member function called" << std::endl;
