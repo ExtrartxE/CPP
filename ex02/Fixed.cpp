@@ -56,6 +56,10 @@ int Fixed::toInt(void) const
 
 //nouveaute ici
 
+/* On convert les objets en float, on clacule puis 
+recree nouvel objet Fixed avec le resultat
+this = objet de gauche
+rhis = objet de droite*/
 Fixed Fixed::operator+(Fixed const & rhs) const
 {
 	return Fixed(this->toFloat() + rhs.toFloat());
@@ -76,6 +80,9 @@ Fixed Fixed::operator/(Fixed const & rhs) const
 	return Fixed(this->toFloat() / rhs.toFloat());
 }
 
+/* 
+Convertit les 2 en float et on compare puis on return 1(V) ou 0(F)
+*/
 bool Fixed::operator>(Fixed const & rhs) const
 {
 	return (this->toFloat() > rhs.toFloat());
@@ -106,6 +113,10 @@ bool Fixed::operator!=(Fixed const & rhs) const
 	return (this->toFloat() != rhs.toFloat());
 }
 
+/*
+	Pre incrementation : 
+	Incremente d'abord puis retourne nouvelle valeur
+*/
 Fixed & Fixed::operator++(void)
 {
 	_value_nb++; //ajout de 1/256
@@ -118,6 +129,8 @@ Fixed & Fixed::operator--(void)
 	return (*this);
 }
 
+/* Post incrementaton : 
+Retourne ancienne valeur, puis on incremente */
 Fixed Fixed::operator++(int)
 {
 	Fixed tmp(*this); //sauve ancienne valeur
@@ -132,6 +145,9 @@ Fixed Fixed::operator--(int)
 	return (tmp);
 }
 
+/*
+	Retourne une reference vers le + petit des deux
+*/
 Fixed & Fixed::min(Fixed & a, Fixed & b)
 {
 	return (a < b ? a : b);
@@ -142,8 +158,9 @@ Fixed & Fixed::max(Fixed & a, Fixed & b)
 	return (a < b ? b : a);
 }
 
-Fixed const & Fixed::min(Fixed const & a, Fixed const & b) //appelle automatiquement fonct const si 
-															//un des 2 parametres est const
+/* 
+Pareil mais pour objets const, C++ appelle cette version si un des parametres est const*/
+Fixed const & Fixed::min(Fixed const & a, Fixed const & b)											
 {
 	return (a < b ? a : b);
 }

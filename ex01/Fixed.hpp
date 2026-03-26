@@ -21,7 +21,7 @@ class Fixed
 
 	private :
 		int	_value_nb;
-		static const int _fractionnal_bits = 8;
+		static const int _fractionnal_bits = 8; 
 };
 
 std::ostream & operator<<(std::ostream & o, Fixed const & rhs);
