@@ -1,33 +1,46 @@
+#include "ClapTrap.hpp"
 #include "ScavTrap.hpp"
 #include "FragTrap.hpp"
 
-int	main(void)
+int main()
 {
-	std::cout << "***************** Constructors *****************" << std::endl;
-	ClapTrap Toto("Toto");
-	ScavTrap Tata("Tata");
-	FragTrap Tutu("Tutu");
+	std::cout << "=== Construction ===" << std::endl;
+	ClapTrap lea("Lea");
+	ScavTrap sara("Sara");
+	FragTrap nina("Nina");
 
-	std::cout << std::endl <<  "********* Attack *********" << std::endl;
-	Toto.attack("Coco");
-	Tata.attack("Coco");
-	Tutu.attack("Coco");
+	std::cout << std::endl;
 
-	std::cout << std::endl << "********* Take damages *********" << std::endl;
-	Toto.takeDamage(5);
-	Tata.takeDamage(5);
-	Tutu.takeDamage(5);
-	
-	std::cout << std::endl << "********* Repairs *********" << std::endl;
-	Toto.beRepaired(25);
-	Tata.beRepaired(25);
-	Tutu.beRepaired(25);
+	std::cout << "=== Attack ===" << std::endl;
+	lea.attack("Sara");
+	sara.takeDamage(0);     // Lea fait 0 degats
 
-	std::cout << std::endl << "********* Special Capacity *********" << std::endl;
-	Tata.guardGate();
-	Tutu.highFivesGuys();
+	sara.attack("Nina");
+	nina.takeDamage(20);    // Sara fait 20 degats
 
-	std::cout << std::endl << "***************** Destructors *****************" << std::endl;
+	nina.attack("Lea");
+	lea.takeDamage(30);     // Nina fait 30 degats donc Lea morte
 
-	return (0);
+	std::cout << std::endl;
+
+	std::cout << "=== Repair ===" << std::endl;
+	sara.beRepaired(10);
+	nina.beRepaired(20);
+
+	std::cout << std::endl;
+
+	std::cout << "=== Special Capacity ===" << std::endl;
+	sara.guardGate();
+	nina.highFivesGuys();
+
+	std::cout << std::endl;
+
+	std::cout << "=== Dead ===" << std::endl;
+	lea.attack("Sara");
+	lea.beRepaired(5);
+
+	std::cout << std::endl;
+
+	std::cout << "=== Destruction ===" << std::endl;
+	return 0;
 }

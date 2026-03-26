@@ -13,11 +13,12 @@ class ClapTrap
 		int _AttackDamage;
 
 	public:
-		ClapTrap();
-		ClapTrap(std::string name);
-		ClapTrap(const ClapTrap &src);
-		ClapTrap &operator=(const ClapTrap &other);
-		~ClapTrap();
+		ClapTrap(); //constructeur par defaut
+		ClapTrap(std::string name); //constructeur par nom
+		ClapTrap(const ClapTrap &src); //constructeur copie
+		~ClapTrap(); //destructeur
+
+		ClapTrap &operator=(const ClapTrap &other); //operateur d assignation
 
 		void attack(const std::string &target);
 		void takeDamage(unsigned int amount);

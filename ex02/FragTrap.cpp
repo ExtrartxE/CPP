@@ -2,64 +2,55 @@
 
 FragTrap::FragTrap() : ClapTrap()
 {
-	std::cout << "FragTrap default constructor called" << std::endl;
 	_HitPoints = 100;
 	_EnergyPoints = 100;
 	_AttackDamage = 30;
-	return ;
+	std::cout << "FragTrap default constructor called" << std::endl;
 }
+
 FragTrap::FragTrap(const std::string &name) : ClapTrap(name)
 {
-	std::cout << "FragTrap string constructor called" << std::endl;
 	_HitPoints = 100;
 	_EnergyPoints = 100;
 	_AttackDamage = 30;
-	return ;
+	std::cout << "FragTrap constructor called for " << _Name << std::endl;
 }
 
 FragTrap::FragTrap(const FragTrap &src) : ClapTrap(src)
 {
 	std::cout << "FragTrap copy constructor called" << std::endl;
-	return ;
 }
 
 FragTrap &FragTrap::operator=(const FragTrap &other)
 {
-	if(this != &other)
-	{
-		_Name = other._Name;
-        _HitPoints = other._HitPoints;
-        _EnergyPoints = other._EnergyPoints;
-        _AttackDamage = other._AttackDamage;
-	}
+	if (this != &other)
+		ClapTrap::operator=(other);
 	return (*this);
 }
 
 FragTrap::~FragTrap()
 {
-	std::cout << "FragTrap default destructor called" << std::endl;
-	return;
+	std::cout << "FragTrap destructor called for " << _Name << std::endl;
 }
 
 void FragTrap::attack(const std::string &target)
 {
-	if(_EnergyPoints <= 0)
+	if (_HitPoints <= 0)
 	{
-		std::cout << _Name << " has no energy left to attack" << std::endl;
+		std::cout << "FragTrap " << _Name << " is dead and cannot attack!" << std::endl;
 		return ;
 	}
-	if(_HitPoints <= 0)
+	if (_EnergyPoints <= 0)
 	{
-	    std::cout << _Name << " is dead" << std::endl;
+		std::cout << "FragTrap " << _Name << " has no energy left to attack!" << std::endl;
 		return ;
 	}
-	std::cout <<"FragTrap " << _Name << " attack " << target
-			<< ", causing " << _AttackDamage << " points of damage" << std::endl;
+	std::cout << "FragTrap " << _Name << " attacks " << target
+		<< ", causing " << _AttackDamage << " points of damage!" << std::endl;
 	_EnergyPoints--;
-	return ;
 }
 
 void FragTrap::highFivesGuys(void)
 {
-    std::cout << "FragTrap want to have a Hight Five" << std::endl;
+	std::cout << "FragTrap " << _Name << " wants a High Five!" << std::endl;
 }

@@ -5,8 +5,9 @@
 #include <iostream>
 #include <string>
 
-
-class ScavTrap : public ClapTrap
+/*construction : ClapTrap construction puis ScavTrap construction
+Destruction : ScavTrap destruuction puis ClapTrap destruction, ordre inverse*/
+class ScavTrap : public ClapTrap //classe fille de ClapTrap
 {
 	public :
 		ScavTrap();

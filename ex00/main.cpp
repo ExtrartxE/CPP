@@ -2,15 +2,30 @@
 
 int main()
 {
-    ClapTrap a("Leo");
-    ClapTrap b("Lea");
+	ClapTrap leo("Leo");
+	ClapTrap lea("Lea");
 
-    a.attack("Lea");
-    b.takeDamage(3);
-    b.beRepaired(5);
+	std::cout << std::endl;
 
-    b.attack("Leo");
-    a.takeDamage(2);
+	std::cout << "=== Attack ===" << std::endl;
+	leo.attack("Lea");
+	lea.takeDamage(1);
+	std::cout << std::endl;
 
-    return 0;
+	std::cout << "=== Repair ===" << std::endl;
+	lea.beRepaired(5);
+	std::cout << std::endl;
+
+	std::cout << "=== Counter Attack ===" << std::endl;
+	lea.attack("Leo");
+	leo.takeDamage(10);
+
+	std::cout << std::endl;
+
+	std::cout << "=== Dead ===" << std::endl;
+	leo.beRepaired(5);
+
+	std::cout << std::endl;
+
+	return 0;
 }
