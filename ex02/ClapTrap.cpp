@@ -3,7 +3,7 @@
 ClapTrap::ClapTrap()
 	: _Name("Anonymous"), _HitPoints(10), _EnergyPoints(10), _AttackDamage(0)
 {
-	std::cout << "Default constructor called" << std::endl;
+	std::cout << "ClapTrap default constructor called" << std::endl;
 }
 
 ClapTrap::ClapTrap(std::string name)
@@ -14,7 +14,7 @@ ClapTrap::ClapTrap(std::string name)
 
 ClapTrap::ClapTrap(const ClapTrap &src)
 {
-	std::cout << "Copy constructor called" << std::endl;
+	std::cout << "ClapTrap copy constructor called" << std::endl;
 	*this = src; //src est reference vers autre claptrap donc copie attribue d un autre 
 }
 //operateur d'assignation
@@ -32,7 +32,7 @@ ClapTrap &ClapTrap::operator=(const ClapTrap &other)
 
 ClapTrap::~ClapTrap()
 {
-	std::cout << "Destructor called for " << _Name << std::endl;
+	std::cout << "ClapTrap destructor called for " << _Name << std::endl;
 }
 
 void ClapTrap::attack(const std::string &target)
