@@ -2,17 +2,26 @@
 #include "Cat.hpp"
 #include "Brain.hpp"
 
+
+
 int	main(void)
 {
 	std::cout << "***************** Classics Constructors *****************" << std::endl;
-//	AAnimal	aanimal;
-	Dog	dog1;
+	//AAnimal	aanimal; //ne compile pas : classe abstraite, makeSound() = 0
+	Dog	dog;
 	Cat	cat;
-	
-	std::cout << std::endl << "***************** Tests copys *****************" << std::endl;
-	Dog dog2;
-	Dog tmp(dog2);
-	dog1 = dog2;
+
+    std::cout << "\n***************** Making sounds*****************" << std::endl;
+    dog.makeSound();
+    cat.makeSound();
+
+	std::cout << "\n***************** Polymorphism test *****************" << std::endl;
+	AAnimal* a = new Dog(); // pointeur AAnimal* vers un vrai Dog
+	AAnimal* b = new Cat(); // pointeur AAnimal* vers un vrai Cat
+	a->makeSound();         // bon son
+	b->makeSound();         // bon son
+	delete a;
+	delete b;
 
 	std::cout << std::endl << "***************** Destructors *****************" << std::endl;
 	return (0);

@@ -16,7 +16,7 @@ Brain::Brain(Brain const & other)
 {
 	int	i = 0;
 	std::cout << "Brain copy constructor called" << std::endl;
-	while (i < 100)
+	while (i < 100) //copie case par case
 	{
 		this->ideas[i] = other.ideas[i];
 		i++;
@@ -41,4 +41,14 @@ Brain::~Brain()
 {
 	std::cout << "Brain default destructor called" << std::endl;
 	return ;
+}
+
+std::string Brain::getIdea(int idx) const
+{
+    return (ideas[idx]);
+}
+
+void Brain::setIdea(int idx, std::string idea)
+{
+    ideas[idx] = idea;
 }

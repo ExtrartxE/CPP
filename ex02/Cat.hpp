@@ -15,7 +15,7 @@ class Cat : public AAnimal
         virtual void makeSound() const;
 	
 	private : 
-		Brain* cat_brain;
+		Brain* cat_brain; //pointeur vers brain
 };
 
 #endif
