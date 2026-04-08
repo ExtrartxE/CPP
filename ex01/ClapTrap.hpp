@@ -6,7 +6,7 @@
 
 class ClapTrap
 {
-	protected: 
+	protected: //permet a la fille d'acceder aux attributs de ClapTrap
 		std::string _Name;
 		int _HitPoints;
 		int _EnergyPoints;

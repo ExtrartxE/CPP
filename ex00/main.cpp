@@ -4,6 +4,8 @@ int main()
 {
 	ClapTrap leo("Leo");
 	ClapTrap lea("Lea");
+	// ClapTrap test;
+	// test.attack("Lea"); //pour voir anonymous
 
 	std::cout << std::endl;
 

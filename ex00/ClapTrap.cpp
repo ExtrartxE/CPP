@@ -1,17 +1,21 @@
 #include "ClapTrap.hpp"
 
+
+//constructeur par defaut avec initialisation
 ClapTrap::ClapTrap()
 	: _Name("Anonymous"), _HitPoints(10), _EnergyPoints(10), _AttackDamage(0)
 {
 	std::cout << "Default constructor called" << std::endl;
 }
 
+//constructeur paramétré avec nom
 ClapTrap::ClapTrap(std::string name)
 	: _Name(name), _HitPoints(10), _EnergyPoints(10), _AttackDamage(0)
 {
 	std::cout << "ClapTrap constructor called for " << _Name << std::endl;
 }
 
+//constructeur de copie
 ClapTrap::ClapTrap(const ClapTrap &src)
 {
 	std::cout << "Copy constructor called" << std::endl;
@@ -30,6 +34,7 @@ ClapTrap &ClapTrap::operator=(const ClapTrap &other)
 	return (*this);
 }
 
+//destructeur
 ClapTrap::~ClapTrap()
 {
 	std::cout << "Destructor called for " << _Name << std::endl;

@@ -7,7 +7,7 @@
 
 /*construction : ClapTrap construction puis ScavTrap construction
 Destruction : ScavTrap destruuction puis ClapTrap destruction, ordre inverse*/
-class ScavTrap : public ClapTrap //classe fille de ClapTrap
+class ScavTrap : public ClapTrap //classe fille de ClapTrap, public garantit que les membres publics de Claptrap soient accessibles
 {
 	public :
 		ScavTrap();
