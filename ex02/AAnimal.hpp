@@ -15,7 +15,7 @@ class AAnimal
 		virtual ~AAnimal();
 
 		std::string getType() const;
-		virtual void makeSound() const = 0;
+		virtual void makeSound() const = 0; //cette onction n'a pas d implementation 
 };
 
 /*

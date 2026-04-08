@@ -1,33 +1,30 @@
 #include "Dog.hpp"
 
-Dog::Dog()
+Dog::Dog() : Animal()
 {
 	std::cout << "Dog default constructor called" << std::endl;
 	this->type = "Dog";
-	return ;
 }
 
-Dog::Dog(Dog const & other)
+Dog::Dog(Dog const & other) : Animal(other)
 {
 	std::cout << "Dog copy constructor called" << std::endl;
 	*this = other;
-	return ;
 }
 
 Dog::~Dog()
 {
 	std::cout << "Dog default destructor called" << std::endl;
-	return ;
 }
 
-Dog & Dog::operator=(Dog const & other)
+Dog& Dog::operator=(Dog const & other)
 {
-	type = other.getType();
+	if (this != &other)
+		Animal::operator=(other);
 	return (*this);
 }
 
-void	Dog::makeSound(void) const
+void Dog::makeSound(void) const
 {
 	std::cout << "Waf waff" << std::endl;
-	return ;
 }

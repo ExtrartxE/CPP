@@ -10,12 +10,12 @@ class Cat : public Animal
         Cat();
         Cat(const Cat& other);
         Cat& operator=(const Cat& other);
-        virtual ~Cat();
+        virtual ~Cat(); //destructeur est virtual, ca permet de detruire cat quand il est delete dans le main
 
         virtual void makeSound() const;
 	
 	private : 
-		Brain* cat_brain;
+		Brain* cat_brain; //pointeur vers brain
 };
 
 #endif

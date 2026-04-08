@@ -16,7 +16,8 @@ class WrongAnimal
 
 		std::string getType(void) const;
 
-// on enleve le virtual pour que le wrongCat prenne cette fonction au lieu de la sienne
+	// on enleve le virtual pour que WrongAnimal garde sa fonction
+	// au lieu de laisser WrongCat utiliser la sienne
 		void makeSound() const;
 };
 
