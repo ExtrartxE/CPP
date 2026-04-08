@@ -5,7 +5,7 @@
 
 int main(void)
 {
-	int nb_animals = 3;
+	const int nb_animals = 3;
 	Animal *table_animals[nb_animals];
 
 
